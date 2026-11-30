@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditmaq · Brief Agente de Laboratorio</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1729;color:#A9B6C6;font:15px system-ui,sans-serif}</style>
+</head>
+<body>
+<p id="m">Cargando el brief…</p>
+<script>
+// Carga la página del brief desde Apps Script (única fuente del contenido)
+fetch('https://script.google.com/macros/s/AKfycbxaWycQxMBWL072QbIsyPnkIodFdVnlTSAPNuY5OS6edJr2W7COzbfJo2alwNbmVVQ/exec?raw=1')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(h => { document.open(); document.write(h); document.close(); })
+  .catch(() => { document.getElementById('m').textContent = 'No pudimos cargar el brief. Recarga la página en unos segundos.'; });
+</script>
+</body>
+</html>
