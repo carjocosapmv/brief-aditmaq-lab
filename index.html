@@ -3,17 +3,817 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aditmaq · Brief Agente de Laboratorio</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1729;color:#A9B6C6;font:15px system-ui,sans-serif}</style>
+<title>Aditmaq · Agente de Laboratorio · Brief para Antonella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        /* Tokens PMV - modo oscuro */
+        --bg: #0B1729;
+        --surface: rgba(20, 16, 42, 0.55);
+        --surface-solid: #0F2040;
+        --field: #0A1830;
+        --ink: #EAF0F7;
+        --muted: #A9B6C6;
+        --line: #1E2F49;
+        --accent: #8B5CF6;
+        --accent-soft: rgba(139, 92, 246, 0.14);
+        --grad: linear-gradient(135deg, #4C1ED4, #B91CC8);
+        --warn: #F59E0B;
+        --warn-soft: rgba(245, 158, 11, 0.12);
+        --done: #10B981;
+        --done-soft: rgba(16, 185, 129, 0.12);
+        --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.65;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; }
+
+    h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
+    h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700; margin-bottom: .6rem; }
+    h3 { font-size: 1.02rem; font-weight: 600; }
+    p { color: var(--muted); max-width: 68ch; margin: 0 0 1rem; }
+    .lead { font-size: 1.05rem; }
+    .mb { margin-bottom: 1.75rem; }
+
+    .eyebrow {
+        display: block;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: .9rem;
+    }
+    .accent-box {
+        display: inline-block;
+        background: var(--grad);
+        color: #fff;
+        padding: .04em .34em .12em;
+        border-radius: 8px;
+        transform: rotate(-2deg);
+        box-shadow: 0 10px 26px rgba(76,30,212,.32);
+    }
+
+    /* Índice */
+    .toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+    .toc a {
+        font-size: 13px;
+        color: var(--ink);
+        text-decoration: none;
+        border: 1px solid var(--line);
+        background: var(--surface-solid);
+        padding: 6px 14px;
+        border-radius: 99px;
+    }
+    .toc a:hover, .toc a:focus-visible { border-color: var(--accent); outline: none; }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; }
+    .meta div { border-top: 2px solid var(--accent-soft); padding-top: .5rem; min-width: 170px; }
+    .meta span { display: block; font-size: 11px; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
+
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.4rem;
+    }
+    .card p { font-size: 14px; margin: .45rem 0 0; }
+    .card ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: 14px; color: var(--muted); }
+    .card li { margin-bottom: .3rem; }
+    .card.hl { border-color: var(--accent); }
+
+    .badge {
+        display: inline-block;
+        padding: 3px 11px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin-bottom: .6rem;
+    }
+
+    /* Traducción */
+    .xlate { display: grid; gap: .6rem; max-width: 700px; margin: 1rem 0 1.5rem; }
+    .xlate-row {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1rem;
+        align-items: center;
+        background: var(--surface-solid);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: .8rem 1.1rem;
+        font-size: 14px;
+    }
+    .xlate-row .from { color: var(--muted); }
+    .xlate-row .arrow { color: var(--accent); font-weight: 700; }
+    .xlate-row .to { font-weight: 600; }
+
+    /* Etapas */
+    .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+    .stage { border-top: 3px solid var(--accent); padding-top: .9rem; }
+    .stage .n { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
+    .stage h3 { margin: .3rem 0 .35rem; }
+    .stage p { font-size: 14px; }
+
+    .note {
+        border-left: 4px solid var(--warn);
+        background: var(--warn-soft);
+        border-radius: 0 12px 12px 0;
+        padding: .9rem 1.2rem;
+        font-size: 14px;
+        color: var(--ink);
+        max-width: 78ch;
+        margin-top: 1.25rem;
+    }
+    .note.ok { border-left-color: var(--done); background: var(--done-soft); }
+
+    /* Preguntas con campo de respuesta */
+    .q-group { margin-bottom: 2.25rem; }
+    .q-group > h3 { color: var(--accent); margin-bottom: .2rem; }
+    .q-group > .why { font-size: 13px; color: var(--muted); margin: 0 0 1rem; }
+    .q { margin-bottom: 1rem; }
+    .q label { display: block; font-size: 14px; font-weight: 500; margin-bottom: .4rem; }
+    .q textarea {
+        width: 100%;
+        min-height: 78px;
+        resize: vertical;
+        background: var(--field);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: .7rem .85rem;
+        font: 14px/1.5 var(--font);
+    }
+    .q textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .q textarea::placeholder { color: #6B7A8F; }
+
+    /* Checklist de insumos */
+    .inputs { list-style: none; padding: 0; margin: 0; display: grid; gap: .65rem; }
+    .inputs li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: .85rem;
+        align-items: start;
+        padding: .95rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-solid);
+        font-size: 14px;
+    }
+    .inputs input[type="checkbox"] { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--accent); }
+    .inputs strong { display: block; }
+    .inputs span { color: var(--muted); font-size: 13px; }
+
+    /* Acciones */
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .btn {
+        font: 600 14px var(--font);
+        border-radius: 99px;
+        padding: 10px 20px;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--surface-solid);
+        color: var(--ink);
+    }
+    .btn.primary { background: var(--grad); border-color: transparent; color: #fff; }
+    .btn:hover { border-color: var(--accent); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .status { font-size: 13px; color: var(--done); min-height: 1.2em; margin-top: .6rem; }
+
+    .closing { background: var(--grad); border-radius: 22px; padding: clamp(1.75rem, 4vw, 3rem); }
+    .closing h2 { color: #fff; }
+    .closing p { color: rgba(255,255,255,.88); }
+    .closing ul { color: #fff; padding-left: 1.1rem; margin: .5rem 0 0; }
+    .closing li { margin-bottom: .45rem; }
+
+    footer { padding: 32px 0 56px; font-size: 12px; color: var(--muted); }
+
+    /* Impresión en claro para quien prefiera llenarlo a mano o guardarlo en PDF */
+    @media print {
+        :root { --bg:#fff; --surface:#fff; --surface-solid:#fff; --field:#fff; --ink:#111; --muted:#444; --line:#ccc; }
+        .toc, .actions, .status { display: none; }
+        section { padding: 28px 0; page-break-inside: avoid; }
+        .q textarea { min-height: 90px; border-color: #999; }
+        .closing { background: #f3effe; }
+        .closing h2, .closing p, .closing ul { color: #111; }
+        .accent-box { background: none; color: #4C1ED4; box-shadow: none; transform: none; padding: 0; }
+    }
+
+    /* Campo de texto corto */
+    .q .txt {
+        width: 100%; max-width: 420px;
+        background: var(--field); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: .65rem .85rem; font: 14px var(--font);
+    }
+    .q .txt:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    /* Zona de subida */
+    .upload {
+        margin-top: 1.25rem;
+        border: 2px dashed var(--line);
+        border-radius: 14px;
+        padding: 1.5rem;
+        text-align: center;
+        background: var(--surface-solid);
+        transition: border-color .2s;
+    }
+    .upload.over, .upload:focus-within { border-color: var(--accent); }
+    .upload-label { display: block; cursor: pointer; }
+    .upload-label strong { display: block; }
+    .upload-label span { color: var(--muted); font-size: 13px; }
+    .upload input[type="file"] { margin-top: .9rem; color: var(--muted); font: 13px var(--font); }
+    .file-list { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .4rem; }
+    .file { display: flex; justify-content: space-between; gap: 1rem; font-size: 13px; padding: .55rem .9rem; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--line); }
+    .file .file-state { color: var(--muted); white-space: nowrap; }
+    .file.ok .file-state { color: var(--done); }
+    .file.err .file-state { color: var(--warn); }
+
+    .btn:disabled { opacity: .5; cursor: default; }
+    .btn.small { padding: 6px 14px; font-size: 13px; }
+
+    /* Barra fija inferior */
+    body { padding-bottom: 64px; }
+    .savebar {
+        position: fixed; left: 0; right: 0; bottom: 0;
+        display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        padding: 10px max(24px, calc((100vw - 980px) / 2 + 24px));
+        background: rgba(11, 23, 41, .92);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        font-size: 13px; color: var(--muted); z-index: 10;
+    }
+    @media print { .savebar, .upload { display: none; } body { padding-bottom: 0; } }
+    /* Dictado por nota de voz */
+    .q-head { display: flex; justify-content: space-between; align-items: flex-end; gap: .75rem; margin-bottom: .4rem; }
+    .q-head label { margin-bottom: 0; }
+    .mic {
+        flex: 0 0 auto;
+        display: inline-flex; align-items: center; gap: .4rem;
+        font: 600 12px var(--font);
+        color: var(--ink);
+        background: var(--surface-solid);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 6px 12px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .mic svg { width: 14px; height: 14px; }
+    .mic:hover { border-color: var(--accent); }
+    .mic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mic.rec { background: #F43F5E; border-color: #F43F5E; color: #fff; }
+    .mic.busy { opacity: .7; cursor: progress; }
+    .mic:disabled { opacity: .45; cursor: default; }
+    .mic-msg { font-size: 12px; color: var(--muted); margin-top: .35rem; min-height: 1em; }
+    .mic-msg.err { color: var(--warn); }
+    .voice-tip {
+        display: flex; gap: .75rem; align-items: center;
+        background: var(--accent-soft); border: 1px solid var(--accent);
+        border-radius: 12px; padding: .8rem 1.1rem; font-size: 14px; margin-bottom: 1.75rem; max-width: 78ch;
+    }
+    @media print { .mic, .mic-msg, .voice-tip { display: none; } }
+</style>
 </head>
 <body>
-<p id="m">Cargando el brief…</p>
+
+<div class="container">
+
+    <!-- PORTADA -->
+    <section id="inicio">
+        <span class="eyebrow">Aditmaq · Agente de Laboratorio</span>
+        <h1>Brief para <span class="accent-box">Antonella</span></h1>
+        <p class="lead" style="margin-top:1.2rem;">La idea de automatizar las fichas técnicas nació en el laboratorio. Antes de diseñar el agente queremos entender cómo trabajas hoy, qué te quita más tiempo y dónde el criterio técnico es irremplazable.</p>
+        <p>Aquí resumimos lo que entendimos hasta ahora y reunimos las preguntas y archivos que necesitamos. Puedes escribir o dictar tus respuestas directamente en esta página, guardar tu avance y volver después desde el mismo enlace para terminar.</p>
+
+        <div class="meta">
+            <div><span>Para</span>Antonella · Laboratorio Aditmaq</div>
+            <div><span>De</span>PMV · AI Lab</div>
+            <div><span>Tiempo estimado</span>30 a 45 minutos</div>
+        </div>
+
+        <nav class="toc" aria-label="Contenido">
+            <a href="#entendimos">1. Lo que entendimos</a>
+            <a href="#etapas">2. Cómo lo imaginamos</a>
+            <a href="#reglas">3. Reglas de trabajo</a>
+            <a href="#preguntas">4. Preguntas</a>
+            <a href="#insumos">5. Archivos</a>
+            <a href="#siguiente">6. Enviar</a>
+        </nav>
+    </section>
+
+    <!-- 1. LO QUE ENTENDIMOS -->
+    <section id="entendimos">
+        <span class="eyebrow">1 · Lo que entendimos</span>
+        <h2>El reto: pasar de cómo se habla a cómo se registra</h2>
+        <p>En el día a día, los ingredientes se nombran de forma comercial o coloquial. Las fichas técnicas necesitan el nombre técnico o regulatorio correcto, y esa traducción hoy depende del conocimiento del laboratorio.</p>
+
+        <div class="xlate">
+            <div class="xlate-row"><span class="from">"Sal"</span><span class="arrow">→</span><span class="to">Cloruro de sodio</span></div>
+            <div class="xlate-row"><span class="from">"Saborizante de frutos del bosque"</span><span class="arrow">→</span><span class="to">Nombre técnico o regulatorio (INCI u otro)</span></div>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3>≈ 5.000 productos</h3>
+                <p>Con fichas técnicas, además de fórmulas propias y fórmulas desarrolladas para clientes.</p>
+            </div>
+            <div class="card">
+                <h3>Información dispersa</h3>
+                <p>Repartida entre PDFs, archivos de Excel y el ERP, sin una sola fuente ordenada.</p>
+            </div>
+            <div class="card">
+                <h3>Dos tipos de formulación</h3>
+                <p>Ingredientes propios para lanzar al mercado y formulaciones a medida para clientes.</p>
+            </div>
+        </div>
+
+        <div class="note">Si algo de esto no es exacto o falta algo importante, nos ayuda mucho que lo corrijas en la sección de preguntas.</div>
+    </section>
+
+    <!-- 2. ETAPAS -->
+    <section id="etapas">
+        <span class="eyebrow">2 · Cómo lo imaginamos</span>
+        <h2>Un agente que crece por etapas</h2>
+        <p class="mb">Cada etapa debe servir por sí sola y preparar la base para la siguiente. Tu respuesta nos ayuda a definir por dónde empezar.</p>
+        <div class="stages">
+            <div class="stage">
+                <span class="n">Etapa 1</span>
+                <h3>Consulta de fichas técnicas</h3>
+                <p>Encontrar rápido la información de los 5.000 productos y orientar a ventas sobre qué ofrecer.</p>
+            </div>
+            <div class="stage">
+                <span class="n">Etapa 2</span>
+                <h3>Consulta de fórmulas</h3>
+                <p>Buscar y reutilizar fórmulas existentes, empezando solo por las propias de Aditmaq.</p>
+            </div>
+            <div class="stage">
+                <span class="n">Etapa 3</span>
+                <h3>Apoyo a la formulación</h3>
+                <p>Proponer borradores de fórmulas y fichas que el laboratorio revisa y aprueba antes de usarlos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. REGLAS -->
+    <section id="reglas">
+        <span class="eyebrow">3 · Reglas de trabajo</span>
+        <h2>Confidencialidad y criterio técnico primero</h2>
+        <div class="grid-2" style="margin-top:1.25rem;">
+            <div class="card hl">
+                <span class="badge">Confidencialidad</span>
+                <h3>Las fórmulas de clientes no se cruzan</h3>
+                <p>Cada fórmula de cliente queda aislada de las demás. Para arrancar trabajamos solo con fórmulas propias de Aditmaq. No necesitamos fórmulas de clientes en esta etapa.</p>
+            </div>
+            <div class="card">
+                <span class="badge">Validación</span>
+                <h3>El laboratorio tiene la última palabra</h3>
+                <p>El agente propone y el laboratorio decide. Los casos ambiguos, como ingredientes con propiedades parecidas en distintas concentraciones (por ejemplo, glutamato monosódico), siempre pasan por revisión.</p>
+            </div>
+        </div>
+        <div class="note ok">Conversamos que podría resolverse automáticamente entre el 85% y el 90% de los casos, con el resto validado por un ingeniero. Es una estimación inicial: la confirmaremos con tus ejemplos reales.</div>
+    </section>
+
+    <!-- 4. PREGUNTAS -->
+    <section id="preguntas">
+        <span class="eyebrow">4 · Preguntas</span>
+        <h2>Tu proceso, en tus palabras</h2>
+        <p>No hace falta responder todo ni con mucho detalle. Las respuestas cortas y los ejemplos concretos valen más que las explicaciones largas.</p>
+        <div class="voice-tip"><span aria-hidden="true">🎙️</span><span>¿Prefieres hablar en lugar de escribir? Usa el botón <strong>Dictar</strong> de cada pregunta: graba hasta 3 minutos, lo transcribimos y puedes corregir el texto. Puedes grabar varias veces y se va sumando.</span></div>
+
+        <form id="brief" onsubmit="return false;">
+
+            <div class="q-group">
+                <div class="q">
+                    <label for="nombre">Tu nombre</label>
+                    <input class="txt" type="text" id="nombre" data-key="nombre" value="Antonella" autocomplete="name">
+                </div>
+            </div>
+
+            <div class="q-group">
+                <h3>A. Cómo se hace hoy una ficha técnica</h3>
+                <p class="why">Para entender el punto de partida y dónde se va el tiempo.</p>
+                <div class="q"><label for="A1">¿Quién solicita una ficha técnica nueva y cómo llega el pedido? (ventas, clientes, lanzamientos, otro)</label><textarea id="A1" data-key="A1"></textarea></div>
+                <div class="q"><label for="A2">¿Cuáles son los pasos desde que llega el pedido hasta que la ficha está lista?</label><textarea id="A2" data-key="A2"></textarea></div>
+                <div class="q"><label for="A3">¿Cuánto tiempo toma una ficha simple y una compleja? ¿Cuántas fichas nuevas o actualizaciones hacen al mes, aproximadamente?</label><textarea id="A3" data-key="A3"></textarea></div>
+                <div class="q"><label for="A4">¿Usan una plantilla fija? ¿Qué campos tiene una ficha y cuáles son los más difíciles de completar?</label><textarea id="A4" data-key="A4"></textarea></div>
+                <div class="q"><label for="A5">Además de la ficha técnica, ¿elaboran otros documentos parecidos? (hojas de seguridad, especificaciones, certificados)</label><textarea id="A5" data-key="A5"></textarea></div>
+            </div>
+
+            <div class="q-group">
+                <h3>B. La traducción de nombres</h3>
+                <p class="why">Es el corazón del agente: necesitamos entender cómo razona el laboratorio.</p>
+                <div class="q"><label for="B1">¿Qué fuentes consultas para pasar de un nombre comercial al nombre técnico o regulatorio? (bases de datos, normativas, fichas de proveedores, conocimiento propio)</label><textarea id="B1" data-key="B1"></textarea></div>
+                <div class="q"><label for="B2">¿Existe hoy alguna lista o tabla de equivalencias entre nombres comerciales y técnicos? ¿Dónde está y quién la mantiene?</label><textarea id="B2" data-key="B2"></textarea></div>
+                <div class="q"><label for="B3">Comparte dos o tres ejemplos de ingredientes que sean difíciles de traducir y explica por qué.</label><textarea id="B3" data-key="B3"></textarea></div>
+                <div class="q"><label for="B4">¿En qué casos la concentración o la presentación cambia el nombre técnico o la clasificación?</label><textarea id="B4" data-key="B4"></textarea></div>
+            </div>
+
+            <div class="q-group">
+                <h3>C. Fórmulas y el Excel de formulación</h3>
+                <p class="why">Para saber cómo está organizada la información que alimentaría al agente.</p>
+                <div class="q"><label for="C1">¿Cómo está estructurado el Excel de formulación? (hojas, columnas principales, un archivo por fórmula o uno general)</label><textarea id="C1" data-key="C1"></textarea></div>
+                <div class="q"><label for="C2">¿Qué parte de la información vive en el ERP, qué parte en Excel y qué parte en PDFs? ¿Cuál consideras la fuente más confiable?</label><textarea id="C2" data-key="C2"></textarea></div>
+                <div class="q"><label for="C3">¿Cómo manejan las versiones de una fórmula cuando cambia un ingrediente o un proveedor?</label><textarea id="C3" data-key="C3"></textarea></div>
+                <div class="q"><label for="C4">¿Cómo separan hoy las fórmulas propias de las fórmulas de clientes? ¿Quién tiene acceso a cada una?</label><textarea id="C4" data-key="C4"></textarea></div>
+            </div>
+
+            <div class="q-group">
+                <h3>D. Validación</h3>
+                <p class="why">Para definir qué revisa el agente y qué se queda siempre en manos del laboratorio.</p>
+                <div class="q"><label for="D1">¿Quién revisa y aprueba una ficha o una fórmula antes de salir? ¿Contra qué la compara?</label><textarea id="D1" data-key="D1"></textarea></div>
+                <div class="q"><label for="D2">¿Cuáles son los errores más comunes que encuentran al revisar?</label><textarea id="D2" data-key="D2"></textarea></div>
+                <div class="q"><label for="D3">¿Qué decisiones nunca deberían automatizarse, según tu experiencia?</label><textarea id="D3" data-key="D3"></textarea></div>
+            </div>
+
+            <div class="q-group">
+                <h3>E. Ventas y uso diario</h3>
+                <p class="why">La primera etapa apunta a orientar a ventas; queremos saber qué preguntan.</p>
+                <div class="q"><label for="E1">¿Qué te preguntan con más frecuencia los vendedores o los clientes sobre los productos?</label><textarea id="E1" data-key="E1"></textarea></div>
+                <div class="q"><label for="E2">Si pudieras tener un asistente mañana, ¿qué es lo primero que le pedirías que resuelva?</label><textarea id="E2" data-key="E2"></textarea></div>
+            </div>
+
+            <div class="q-group">
+                <h3>F. Tu experiencia con IA</h3>
+                <p class="why">Sabemos que ya has explorado herramientas de IA; tu experiencia nos ahorra camino.</p>
+                <div class="q"><label for="F1">¿Qué has probado con Copilot u otras herramientas? ¿Qué funcionó y qué no?</label><textarea id="F1" data-key="F1"></textarea></div>
+                <div class="q"><label for="F2">¿Algún comentario, idea o preocupación que quieras agregar?</label><textarea id="F2" data-key="F2"></textarea></div>
+            </div>
+        </form>
+    </section>
+
+    <!-- 5. ARCHIVOS -->
+    <section id="insumos">
+        <span class="eyebrow">5 · Archivos</span>
+        <h2>Lo que nos ayudaría recibir</h2>
+        <p class="mb">Con estos ejemplos podemos probar el enfoque con casos reales. Todo se comparte bajo el acuerdo de confidencialidad entre Aditmaq y PMV, y solo con fórmulas propias. Marca lo que vas subiendo.</p>
+
+        <ul class="inputs">
+            <li><input type="checkbox" data-insumo="3 a 5 fichas técnicas de ejemplo" aria-label="Fichas técnicas de ejemplo"><div><strong>3 a 5 fichas técnicas de ejemplo</strong><span>Idealmente variadas: una simple, una compleja y una que haya dado problemas.</span></div></li>
+            <li><input type="checkbox" data-insumo="Excel de formulación" aria-label="Excel de formulación"><div><strong>El Excel de formulación</strong><span>Puede ser solo la estructura (encabezados y una fila de ejemplo) o una fórmula propia completa.</span></div></li>
+            <li><input type="checkbox" data-insumo="Tabla de equivalencias de nombres" aria-label="Tabla de equivalencias"><div><strong>Lista o tabla de equivalencias de nombres, si existe</strong><span>Aunque esté incompleta o desactualizada.</span></div></li>
+            <li><input type="checkbox" data-insumo="Criterios o base de validación" aria-label="Criterios de validación"><div><strong>Criterios o base de validación</strong><span>Normativas, listas de referencia o checklist que usan para revisar.</span></div></li>
+            <li><input type="checkbox" data-insumo="Plantilla de ficha en blanco" aria-label="Plantilla de ficha"><div><strong>La plantilla de ficha técnica en blanco</strong><span>Para replicar exactamente el formato que usan.</span></div></li>
+        </ul>
+
+        <div class="upload" id="dropzone">
+            <label for="files" class="upload-label">
+                <strong>Sube aquí tus archivos</strong>
+                <span>Arrastra o elige PDFs, Excel o Word. Hasta 25 MB por archivo.</span>
+            </label>
+            <input type="file" id="files" multiple accept=".pdf,.xls,.xlsx,.xlsm,.csv,.doc,.docx,.png,.jpg,.jpeg">
+        </div>
+        <ul class="file-list" id="fileList" aria-live="polite"></ul>
+    </section>
+
+    <!-- 6. ENVIAR -->
+    <section id="siguiente">
+        <div class="closing">
+            <span class="eyebrow" style="color:#fff;opacity:.8;">6 · Enviar</span>
+            <h2>Después de tus respuestas</h2>
+            <ul>
+                <li>Revisamos tus respuestas y ejemplos, y te confirmamos lo que entendimos.</li>
+                <li>Si hace falta, agendamos una sesión corta para resolver dudas puntuales.</li>
+                <li>Con eso definimos el alcance de la primera etapa y lo incluimos en la propuesta para Aditmaq.</li>
+            </ul>
+            <p style="margin-top:1rem;">Puedes guardar tu avance las veces que quieras. Cuando termines, pulsa "Enviar respuestas". Si luego quieres corregir algo, puedes volver a enviar.</p>
+        </div>
+
+        <div class="actions">
+            <button class="btn primary" type="button" id="enviar">Enviar respuestas</button>
+            <button class="btn" type="button" id="guardar">Guardar avance</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+    </section>
+
+    <footer>PMV · AI Lab · Documento confidencial preparado para Aditmaq</footer>
+</div>
+
+<!-- Barra fija para guardar avance -->
+<div class="savebar" id="savebar">
+    <span id="savebarText">Tus respuestas se guardan en este navegador mientras escribes.</span>
+    <button class="btn small" type="button" id="guardar2">Guardar avance</button>
+</div>
+
 <script>
-// Carga la página del brief desde Apps Script (única fuente del contenido)
-fetch('https://script.google.com/macros/s/AKfycbxaWycQxMBWL072QbIsyPnkIodFdVnlTSAPNuY5OS6edJr2W7COzbfJo2alwNbmVVQ/exec?raw=1')
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-  .then(h => { document.open(); document.write(h); document.close(); })
-  .catch(() => { document.getElementById('m').textContent = 'No pudimos cargar el brief. Recarga la página en unos segundos.'; });
+    // Lógica del formulario: borrador local, guardado en la hoja y subida de archivos
+    (function () {
+        const CLAVE_LOCAL = 'brief-lab-aditmaq-v1';
+        const statusEl = document.getElementById('status');
+        const barText = document.getElementById('savebarText');
+        const campos = Array.from(document.querySelectorAll('[data-key]'));
+        const checks = Array.from(document.querySelectorAll('[data-insumo]'));
+        const listaArchivos = document.getElementById('fileList');
+        let estado = { id: null, archivos: [], audios: [], valores: {}, insumos: [] };
+        let subiendo = 0;
+
+        // URL de la aplicación web de Apps Script (termina en /exec).
+        // Se usa cuando la página está alojada fuera de Apps Script, por ejemplo en GitHub Pages.
+        const API_URL = 'https://script.google.com/macros/s/AKfycbxaWycQxMBWL072QbIsyPnkIodFdVnlTSAPNuY5OS6edJr2W7COzbfJo2alwNbmVVQ/exec';
+
+        const dentroDeAppsScript = typeof google !== 'undefined' && google.script && google.script.run;
+        const enLinea = !!(dentroDeAppsScript || (API_URL && location.protocol === 'https:'));
+
+        // Llama al servidor: dentro de Apps Script usa google.script.run; fuera, fetch al /exec
+        function llamar(accion, args) {
+            if (dentroDeAppsScript) {
+                const fn = { guardar: 'guardarRespuestas', subir: 'subirArchivo', transcribir: 'transcribirAudio' }[accion];
+                return new Promise((ok, fallo) => {
+                    const run = google.script.run.withSuccessHandler(ok).withFailureHandler(fallo);
+                    if (accion === 'guardar') run[fn](args.datos);
+                    else if (accion === 'subir') run[fn](args.nombre, args.tipo, args.base64);
+                    else run[fn](args.base64, args.tipo, args.campo);
+                });
+            }
+            return fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(Object.assign({ accion }, args)),
+                redirect: 'follow',
+            })
+                .then(r => r.json())
+                .then(j => { if (!j.ok) throw new Error(j.error || 'Error del servidor'); return j.res; });
+        }
+
+        // --- Borrador en el navegador (puede no estar disponible en algunos contextos) ---
+        function leerLocal() {
+            try { return JSON.parse(localStorage.getItem(CLAVE_LOCAL) || 'null'); } catch (e) { return null; }
+        }
+        function escribirLocal() {
+            try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(estado)); } catch (e) { /* sin almacenamiento local */ }
+        }
+
+        function recolectar() {
+            estado.valores = {};
+            campos.forEach(c => { estado.valores[c.dataset.key] = c.value; });
+            estado.insumos = checks.filter(c => c.checked).map(c => c.dataset.insumo);
+        }
+
+        function restaurar() {
+            const previo = leerLocal();
+            if (!previo) return;
+            estado = Object.assign(estado, previo);
+            campos.forEach(c => { if (estado.valores && estado.valores[c.dataset.key] != null) c.value = estado.valores[c.dataset.key]; });
+            checks.forEach(c => { c.checked = (estado.insumos || []).includes(c.dataset.insumo); });
+            (estado.archivos || []).forEach(a => pintarArchivo(a.nombre, 'ok', a.url));
+            barText.textContent = 'Recuperamos tu avance guardado en este navegador.';
+        }
+
+        let temporizador;
+        function alCambiar() {
+            recolectar();
+            escribirLocal();
+            clearTimeout(temporizador);
+            barText.textContent = 'Cambios sin guardar en línea.';
+        }
+        campos.forEach(c => c.addEventListener('input', alCambiar));
+        checks.forEach(c => c.addEventListener('change', alCambiar));
+
+        // --- Envío a la hoja ---
+        function payload(tipo) {
+            recolectar();
+            const r = Object.assign({}, estado.valores);
+            r.insumos = estado.insumos.join(', ');
+            r.archivos = (estado.archivos || []).map(a => a.nombre + ' — ' + a.url).join('\n');
+            r.audios = (estado.audios || []).map(a => a.campo + ': ' + a.url).join('\n');
+            return { id: estado.id, estado: tipo, respuestas: r };
+        }
+
+        function decir(msg, error) {
+            statusEl.textContent = msg;
+            statusEl.style.color = error ? '#F59E0B' : '';
+            barText.textContent = msg;
+        }
+
+        function bloquear(si) {
+            ['enviar', 'guardar', 'guardar2'].forEach(id => { document.getElementById(id).disabled = si; });
+        }
+
+        function guardar(tipo) {
+            if (subiendo > 0) { decir('Espera a que terminen de subir los archivos o notas de voz.', true); return; }
+            if (!enLinea) { decir('Vista previa: el guardado funciona cuando la página está publicada.', true); return; }
+            bloquear(true);
+            decir(tipo === 'Enviado' ? 'Enviando…' : 'Guardando…');
+            llamar('guardar', { datos: payload(tipo) })
+                .then(res => {
+                    bloquear(false);
+                    estado.id = res.id;
+                    escribirLocal();
+                    decir(tipo === 'Enviado'
+                        ? '¡Gracias! Recibimos tus respuestas (' + res.hora + ').'
+                        : 'Avance guardado (' + res.hora + '). Puedes volver a este enlace para seguir.');
+                })
+                .catch(err => {
+                    bloquear(false);
+                    decir('No se pudo guardar: ' + (err && err.message ? err.message : 'intenta de nuevo') + '. Tu avance sigue en este navegador.', true);
+                });
+        }
+
+        document.getElementById('enviar').addEventListener('click', () => guardar('Enviado'));
+        document.getElementById('guardar').addEventListener('click', () => guardar('Borrador'));
+        document.getElementById('guardar2').addEventListener('click', () => guardar('Borrador'));
+
+        // --- Subida de archivos ---
+        function pintarArchivo(nombre, tipo, url) {
+            const li = document.createElement('li');
+            li.className = 'file ' + tipo;
+            const n = document.createElement('span');
+            n.textContent = nombre;
+            const s = document.createElement('span');
+            s.className = 'file-state';
+            s.textContent = tipo === 'ok' ? 'Subido' : tipo === 'err' ? 'Error' : 'Subiendo…';
+            li.append(n, s);
+            listaArchivos.appendChild(li);
+            return { li, s };
+        }
+
+        function subir(archivo) {
+            const vista = pintarArchivo(archivo.name, 'up');
+            if (archivo.size > 25 * 1024 * 1024) {
+                vista.li.className = 'file err'; vista.s.textContent = 'Supera 25 MB';
+                return;
+            }
+            if (!enLinea) {
+                vista.li.className = 'file err'; vista.s.textContent = 'Solo en la versión publicada';
+                return;
+            }
+            subiendo++;
+            const lector = new FileReader();
+            lector.onload = () => {
+                const base64 = String(lector.result).split(',')[1];
+                llamar('subir', { nombre: archivo.name, tipo: archivo.type, base64 })
+                    .then(res => {
+                        subiendo--;
+                        vista.li.className = 'file ok'; vista.s.textContent = 'Subido';
+                        estado.archivos.push({ nombre: res.nombre, url: res.url });
+                        escribirLocal();
+                        // Registra el archivo en la hoja como avance
+                        guardar('Borrador');
+                    })
+                    .catch(err => {
+                        subiendo--;
+                        vista.li.className = 'file err';
+                        vista.s.textContent = 'Error: ' + (err && err.message ? err.message : 'no se pudo subir');
+                    });
+            };
+            lector.onerror = () => { subiendo--; vista.li.className = 'file err'; vista.s.textContent = 'No se pudo leer'; };
+            lector.readAsDataURL(archivo);
+        }
+
+        const input = document.getElementById('files');
+        input.addEventListener('change', () => { Array.from(input.files).forEach(subir); input.value = ''; });
+
+        const zona = document.getElementById('dropzone');
+        ['dragenter', 'dragover'].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.add('over'); }));
+        ['dragleave', 'drop'].forEach(ev => zona.addEventListener(ev, e => { e.preventDefault(); zona.classList.remove('over'); }));
+        zona.addEventListener('drop', e => Array.from(e.dataTransfer.files).forEach(subir));
+
+
+        // --- Dictado: graba una nota de voz, la guarda en Drive y la transcribe ---
+        const MAX_SEG = 180;
+        const icono = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+        const puedeGrabar = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+        let grabacionActiva = null;
+
+        function formatoAudio() {
+            const opciones = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+            for (const o of opciones) { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(o)) return o; }
+            return '';
+        }
+
+        function mmss(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+        document.querySelectorAll('.q').forEach(q => {
+            const area = q.querySelector('textarea');
+            const label = q.querySelector('label');
+            if (!area || !label) return;
+
+            // Encabezado con la pregunta y el botón de dictado
+            const head = document.createElement('div');
+            head.className = 'q-head';
+            label.parentNode.insertBefore(head, label);
+            head.appendChild(label);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mic';
+            btn.innerHTML = icono + '<span>Dictar</span>';
+            btn.setAttribute('aria-label', 'Dictar respuesta: ' + label.textContent);
+            head.appendChild(btn);
+            const msg = document.createElement('div');
+            msg.className = 'mic-msg';
+            msg.setAttribute('aria-live', 'polite');
+            area.insertAdjacentElement('afterend', msg);
+            const texto = btn.querySelector('span');
+
+            function aviso(t, err) { msg.textContent = t; msg.classList.toggle('err', !!err); }
+
+            if (!puedeGrabar) {
+                btn.disabled = true;
+                btn.title = 'Tu navegador no permite grabar audio';
+                return;
+            }
+
+            btn.addEventListener('click', async () => {
+                if (btn.classList.contains('busy')) return;
+                if (grabacionActiva && grabacionActiva.btn === btn) { grabacionActiva.detener(); return; }
+                if (grabacionActiva) { aviso('Termina la otra grabación primero.', true); return; }
+                if (!enLinea) { aviso('El dictado funciona en la versión publicada.', true); return; }
+
+                let stream;
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                } catch (e) {
+                    aviso(window.top !== window
+                        ? 'El micrófono no está disponible en esta versión de la página. Puedes escribir tu respuesta.'
+                        : 'No pudimos usar el micrófono. Revisa el permiso del navegador.', true);
+                    return;
+                }
+
+                const tipo = formatoAudio();
+                const rec = new MediaRecorder(stream, tipo ? { mimeType: tipo } : undefined);
+                const partes = [];
+                let seg = 0;
+                rec.ondataavailable = e => { if (e.data && e.data.size) partes.push(e.data); };
+
+                const reloj = setInterval(() => {
+                    seg++;
+                    texto.textContent = 'Detener ' + mmss(seg);
+                    if (seg >= MAX_SEG) detener();
+                }, 1000);
+
+                function detener() {
+                    clearInterval(reloj);
+                    if (rec.state !== 'inactive') rec.stop();
+                    stream.getTracks().forEach(t => t.stop());
+                }
+
+                rec.onstop = () => {
+                    grabacionActiva = null;
+                    btn.classList.remove('rec');
+                    if (seg < 1 || !partes.length) { texto.textContent = 'Dictar'; aviso('Grabación muy corta.', true); return; }
+                    const blob = new Blob(partes, { type: rec.mimeType || tipo || 'audio/webm' });
+                    btn.classList.add('busy');
+                    texto.textContent = 'Transcribiendo…';
+                    aviso('Guardando y transcribiendo tu nota de voz…');
+                    subiendo++;
+                    const lector = new FileReader();
+                    lector.onload = () => {
+                        const base64 = String(lector.result).split(',')[1];
+                        llamar('transcribir', { base64, tipo: blob.type, campo: area.dataset.key })
+                            .then(res => {
+                                subiendo--;
+                                btn.classList.remove('busy');
+                                texto.textContent = 'Dictar';
+                                estado.audios.push({ campo: area.dataset.key, url: res.url });
+                                if (res.texto) {
+                                    area.value = area.value.trim() ? area.value.trim() + '\n' + res.texto : res.texto;
+                                    area.dispatchEvent(new Event('input'));
+                                    aviso('Listo. Revisa el texto y corrígelo si hace falta.');
+                                } else {
+                                    aviso(res.error || 'Guardamos tu nota de voz; la revisaremos nosotros.', true);
+                                }
+                                escribirLocal();
+                                guardar('Borrador');
+                            })
+                            .catch(err => {
+                                subiendo--;
+                                btn.classList.remove('busy');
+                                texto.textContent = 'Dictar';
+                                aviso('No se pudo guardar la nota: ' + (err && err.message ? err.message : 'intenta de nuevo') + '.', true);
+                            });
+                    };
+                    lector.readAsDataURL(blob);
+                };
+
+                rec.start(1000);
+                btn.classList.add('rec');
+                texto.textContent = 'Detener 0:00';
+                aviso('Grabando… pulsa de nuevo para terminar (máximo 3 minutos).');
+                grabacionActiva = { btn, detener };
+            });
+        });
+
+        restaurar();
+    })();
 </script>
 </body>
 </html>
